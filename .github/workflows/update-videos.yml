@@ -1,12 +1,12 @@
 # Actualiza sola la sección de vídeos de la web de Fideo5M.
-# Cada día a las 08:00 (UTC) mira el canal de YouTube y, si hay un vídeo
-# largo o Shorts nuevos, actualiza index.html y lo publica en GitHub Pages.
+# Cada hora mira el canal de YouTube y, si hay un vídeo largo o Shorts
+# nuevos, actualiza index.html y lo publica en GitHub Pages.
 # También se puede lanzar a mano desde Actions > Update videos > Run workflow.
 name: Update videos
 
 on:
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
