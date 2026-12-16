@@ -274,6 +274,7 @@
                     <span>Último Vídeo Subido</span>
                 </h3>
 
+                <!-- AUTO:VIDEO:START -->
                 <a href="https://youtu.be/xYZC3LDjgtY" target="_blank" class="group block relative rounded-3xl overflow-hidden bg-cardBg border border-[#ff6b00]/30 glow-orange hover:border-[#ff6b00] transition-all">
                     <div class="relative w-full aspect-video bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/xYZC3LDjgtY/maxresdefault.jpg');">
                         <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
@@ -294,6 +295,7 @@
                         </span>
                     </div>
                 </a>
+                <!-- AUTO:VIDEO:END -->
             </div>
 
             <!-- Shorts Grid -->
@@ -304,6 +306,7 @@
                 </h3>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- AUTO:SHORTS:START -->
                     <a href="https://www.youtube.com/watch?v=V-tdbEO6mto" target="_blank" class="group block rounded-2xl overflow-hidden bg-cardBg border border-white/10 hover:border-[#ff6b00]/60 transition-all hover:-translate-y-1 shadow-xl">
                         <div class="relative w-full aspect-[9/16] bg-cover bg-center" style="background-image: url('https://img.youtube.com/vi/V-tdbEO6mto/hqdefault.jpg');">
                             <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
@@ -348,6 +351,7 @@
                             <span class="text-xs text-[#00e5b7] font-semibold mt-1 block">#Shorts</span>
                         </div>
                     </a>
+                    <!-- AUTO:SHORTS:END -->
                 </div>
             </div>
         </div>
@@ -361,20 +365,24 @@
                 <p class="text-gray-400 text-sm mt-2">Contáctame por Instagram o mándame un correo a <span class="text-[#00e5b7] font-semibold">5mfideoman@gmail.com</span></p>
             </div>
 
-            <form id="contact-form" class="bg-cardBg border border-[#ff6b00]/30 rounded-3xl p-6 sm:p-8 space-y-6 glow-orange mb-16">
+            <form id="contact-form" action="https://formsubmit.co/5mfideoman@gmail.com" method="POST" class="bg-cardBg border border-[#ff6b00]/30 rounded-3xl p-6 sm:p-8 space-y-6 glow-orange mb-16">
+                <input type="hidden" name="_subject" value="Nuevo mensaje desde tu web Fideo5M">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://fideo5m.github.io/fideo5mytoficial/?enviado=1">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Nombre</label>
-                        <input type="text" required placeholder="Tu nombre" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors">
+                        <input type="text" name="nombre" required placeholder="Tu nombre" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Email</label>
-                        <input type="email" required placeholder="tu@email.com" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors">
+                        <input type="email" name="email" required placeholder="tu@email.com" class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-gray-300 uppercase mb-2">Mensaje</label>
-                    <textarea rows="4" required placeholder="Escribe tu mensaje..." class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors"></textarea>
+                    <textarea name="mensaje" rows="4" required placeholder="Escribe tu mensaje..." class="w-full bg-darkBg border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#00e5b7] transition-colors"></textarea>
                 </div>
                 <button type="submit" class="w-full py-4 rounded-xl bg-[#00e5b7] text-black font-extrabold text-base glow-teal transition-all transform hover:-translate-y-0.5">
                     Enviar Mensaje
@@ -435,17 +443,16 @@
 
     <!-- Form Submit Handler -->
     <script>
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
+        // Si volvemos de FormSubmit con ?enviado=1, enseña el toast de confirmación.
+        if (new URLSearchParams(window.location.search).get('enviado') === '1') {
             const toast = document.getElementById('toast');
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
-            this.reset();
             setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        });
+            }, 4000);
+        }
     </script>
 </body>
 </html>
