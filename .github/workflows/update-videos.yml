@@ -3,27 +3,21 @@
 # nuevos, actualiza index.html y lo publica en GitHub Pages.
 # También se puede lanzar a mano desde Actions > Update videos > Run workflow.
 name: Update videos
-
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Instalar yt-dlp
         run: pip install -U yt-dlp
-
       - name: Actualizar vídeos en index.html
         run: python3 scripts/update_videos.py index.html
-
       - name: Publicar cambios si los hay
         run: |
           git config user.name "github-actions[bot]"
